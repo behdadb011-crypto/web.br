@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glow Talk — کلاس زبان کودکان و نوجوانان | محدثه رحیمی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#eef6ff;
+      --nav:#1e3a8a;
+      --nav-hover:#2549b8;
+      --card:#ffffff;
+      --text:#0f1724;
+      --muted:#64748b;
+      --accent:#2563eb;
+      --accent-2:#60a5fa;
+      --radius:14px;
+      --container:1200px;
+    }
+    [data-theme="dark"]{
+      --bg:#07142a;
+      --nav:#03294a;
+      --nav-hover:#06407a;
+      --card:#071827;
+      --text:#e6eef8;
+      --muted:#94a3b8;
+      --accent:#60a5fa;
+      --accent-2:#93c5fd;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Vazirmatn",sans-serif; background:var(--bg);
+      color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+    }
+
+    /* topbar */
+    .topbar{
+      position:sticky; top:0; z-index:1200;
+      background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.35));
+      backdrop-filter: blur(6px);
+      padding:12px 18px; display:flex; align-items:center; justify-content:space-between;
+      max-width:var(--container); margin:0 auto;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .spark{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--nav));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
+    .brand .meta{line-height:1}
+    .brand .meta .small{font-size:13px;color:var(--muted)}
+    .brand .meta .title{font-weight:900;color:var(--nav);font-size:18px}
+    .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .nav a{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--nav); color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(30,58,138,0.12)}
+    .nav a:hover{background:var(--nav-hover); transform:translateY(-2px)}
+    .controls{display:flex;align-items:center;gap:10px}
+    .theme-toggle{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+
+    /* layout */
+    .container{max-width:var(--container);margin:20px auto;padding:0 18px}
+    .hero{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 12px 40px rgba(15,23,42,0.06);display:flex;gap:18px;align-items:center;justify-content:space-between}
+    .hero .left{max-width:66%}
+    .hero h1{margin:0;color:var(--nav);font-size:30px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn-primary{background:var(--nav);color:#fff;padding:10px 16px;border-radius:12px;border:0;font-weight:800;cursor:pointer}
+    .btn-outline{background:transparent;border:2px solid var(--nav);color:var(--nav);padding:8px 12px;border-radius:12px;font-weight:700;cursor:pointer}
+
+    /* cards */
+    .card{background:var(--card);border-radius:12px;padding:18px;margin-top:18px;box-shadow:0 10px 30px rgba(15,23,42,0.04)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .section-title h2{margin:0;color:var(--nav)}
+    .small{color:var(--muted);font-size:14px}
+
+    /* grid */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:980px){ .grid-3{grid-template-columns:repeat(2,1fr)} .hero .left{max-width:100%} }
+    @media(max-width:640px){ .grid-3{grid-template-columns:1fr} .nav{gap:6px} .brand .meta .title{font-size:16px} .hero{flex-direction:column} }
+
+    /* books */
+    .book-list{list-style:none;padding:0;margin:0}
+    .book-list li{padding:12px;border-radius:10px;margin-bottom:8px;background:linear-gradient(90deg,#f8fbff,#ffffff);display:flex;justify-content:space-between;align-items:center}
+    .book-list a{color:var(--nav);font-weight:700;text-decoration:none}
+
+    /* events */
+    .event-card{border-radius:10px;padding:12px;background:linear-gradient(180deg,rgba(37,99,235,0.06),rgba(37,99,235,0.02));border:1px solid rgba(37,99,235,0.08)}
+    .countdown{font-weight:800;color:var(--nav);margin-top:8px}
+
+    /* gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:10px;box-shadow:0 8px 20px rgba(2,6,23,0.06)}
+
+    /* register (the small form box will be injected inline) */
+    .form-box { background: #fff; border-radius: 20px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); padding: 30px 40px; width: 340px; }
+    .form-title { text-align: center; color: #1e3a8a; margin-bottom: 12px; font-weight:700; }
+    .form-box label { font-weight: 600; display: block; margin-top: 12px; color: #333; }
+    .form-box input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; outline: none; transition: all 0.2s ease-in-out; }
+    .form-box input:focus { border-color: #2563eb; box-shadow: 0 0 5px rgba(37,99,235,0.4); }
+    .form-box button { width: 100%; margin-top: 16px; padding: 10px; background-color: #2563eb; color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; transition: background 0.3s; }
+    .form-box button:hover { background-color: #1d4ed8; }
+    #msg { text-align: center; margin-top: 12px; font-weight: bold; }
+    .success { color: green; }
+    .error { color: red; }
+
+    /* faq */
+    .faq-item{border-radius:10px;padding:12px;margin-bottom:10px;background:linear-gradient(180deg,#f8fbff,#fbfdff)}
+    .faq-item h4{margin:0;cursor:pointer;color:var(--nav)}
+    .faq-item p{margin-top:8px;color:var(--muted);display:none}
+    .faq-item.open p{display:block}
+
+    footer{margin-top:30px;text-align:center;color:var(--muted);padding:20px}
+  </style>
+</head>
+<body>
+  <!-- top nav -->
+  <div class="topbar" role="navigation" aria-label="منوی سایت">
+    <div class="brand">
+      <div class="spark">GT</div>
+      <div class="meta">
+        <div class="small">کلاس زبان</div>
+        <div class="title">Glow Talk</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <nav class="nav" aria-label="منو اصلی">
+        <a href="#home" data-to="home">خانه</a>
+        <a href="#about" data-to="about">درباره</a>
+        <a href="#books" data-to="books">کتاب‌ها</a>
+        <a href="#events" data-to="events">جشن‌ها</a>
+        <a href="#gallery" data-to="gallery">گالری</a>
+        <a href="#register" data-to="register">ثبت‌نام</a>
+        <a href="#contact" data-to="contact">تماس</a>
+        <a href="#faq" data-to="faq">پرسش‌وپاسخ</a>
+      </nav>
+
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-pressed="false">☀️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- main container -->
+  <div class="container">
+
+    <!-- HERO -->
+    <section id="home" class="card">
+      <div class="hero">
+        <div class="left">
+          <h1>Glow Talk — آموزش زبان برای کودکان و نوجوانان</h1>
+          <p class="small">کلاس‌های شاد و خلاق با <strong>استاد محدثه رحیمی</strong>. تمرکز بر بازی، مکالمه، شعر و پروژه‌های عملی.</p>
+          <div class="cta">
+            <button class="btn-primary" onclick="scrollToSection('register')">📝 ثبت‌نام</button>
+            <button class="btn-outline" onclick="scrollToSection('books')">📚 منابع</button>
+          </div>
+        </div>
+        <div class="right small note-italic" style="color:var(--muted)">
+          📌 تمام کلاس‌ها <strong>آنلاین</strong> برگزار می‌شود — جلسات ۱ ساعته.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card">
+      <div class="section-title"><h2>درباره استاد</h2></div>
+      <p style="margin-top:12px">محدثه رحیمی — مدرس با تجربه زبان انگلیسی برای کودکان و نوجوانان. روش آموزشی ترکیبی از بازی، مکالمه و پروژه است تا زبان‌آموزان با انگیزه و اعتماد به نفس پیشرفت کنند.</p>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <h4 style="margin:0 0 8px">کلاس کودکان</h4>
+          <p class="small">کلاس‌های ۴ تا ۸ نفره، فعالیت‌محور، تمرکز روی لغت و شنیدار با بازی و آهنگ.</p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 8px">کلاس نوجوانان</h4>
+          <p class="small">تمرکز بر مکالمه، پروژه‌های گروهی، تقویت گرامر کاربردی و اعتماد به نفس در صحبت کردن.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKS -->
+    <section id="books" class="card">
+      <div class="section-title"><h2>کتاب‌ها و منابع</h2></div>
+      <p class="small" style="margin-top:8px">کتاب‌های مورد استفاده در دوره‌ها (نسخهٔ Student Book):</p>
+      <ul class="book-list" style="margin-top:12px">
+        <li>📘 <a href="https://dl2.languagecentre.ir/ame-faf/Family%20and%20Friends%201%20SB%20[www.languagecentre.ir].pdf" target="_blank">Family and Friends 1 — Student Book</a></li>
+        <li>📗 <a href="https://dl2.languagecentre.ir/ame-faf/Family%20and%20Friends%202%20SB%20[www.languagecentre.ir].pdf" target="_blank">Family and Friends 2 — Student Book</a></li>
+        <li>📕 <a href="https://dl2.languagecentre.ir/ame-faf/Family%20and%20Friends%203%20SB%20[www.languagecentre.ir].pdf" target="_blank">Family and Friends 3 — Student Book</a></li>
+        <li>📙 <a href="https://dl2.languagecentre.ir/ame-faf/Family%20and%20Friends%204%20SB%20[www.languagecentre.ir].pdf" target="_blank">Family and Friends 4 — Student Book</a></li>
+        <li>📒 <a href="https://dl2.languagecentre.ir/ame-faf/Family%20and%20Friends%205%20SB%20[www.languagecentre.ir].pdf" target="_blank">Family and Friends 5 — Student Book</a></li>
+        <li>📔 <a href="https://dl2.languagecentre.ir/ame-faf/Family%20and%20Friends%206%20SB%20[www.languagecentre.ir].pdf" target="_blank">Family and Friends 6 — Student Book</a></li>
+      </ul>
+    </section>
+
+    <!-- EVENTS (with real dates) -->
+    <section id="events" class="card">
+      <div class="section-title"><h2>جشن‌ها و مناسبت‌ها</h2></div>
+      <p class="small">روی هر کارت کلیک کنید تا جزییات، برنامهٔ فعالیت‌ها و شمارش ثانیه‌ای دقیق را ببینید.</p>
+
+      <div class="grid-3" style="margin-top:12px">
+        <div class="event-card" onclick="showEventDetail('halloween')">
+          <h4 style="margin:0">🎃 Halloween</h4>
+          <div class="small">30 اکتبر 2025 — ساعت 18:00</div>
+          <div id="mini-halloween" class="countdown">⏳ بارگذاری...</div>
+        </div>
+
+        <div class="event-card" onclick="showEventDetail('christmas')">
+          <h4 style="margin:0">🎄 Christmas</h4>
+          <div class="small">24 دسامبر 2025 — ساعت 17:00</div>
+          <div id="mini-christmas" class="countdown">⏳ بارگذاری...</div>
+        </div>
+
+        <div class="event-card" onclick="showEventDetail('yalda')">
+          <h4 style="margin:0">🌙 شب یلدا</h4>
+          <div class="small">21 دسامبر 2025 — برنامه ویژه</div>
+          <div id="mini-yalda" class="countdown">⏳ بارگذاری...</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:12px">
+        <div class="event-card" onclick="showEventDetail('nowruz')">
+          <h4 style="margin:0">🌸 نوروز / عید</h4>
+          <div class="small">20 مارس 2026 — جشن بهاری</div>
+          <div id="mini-nowruz" class="countdown">⏳ بارگذاری...</div>
+        </div>
+
+        <div class="event-card" onclick="showEventDetail('chaharshanbe')">
+          <h4 style="margin:0">🔥 چهارشنبه‌سوری</h4>
+          <div class="small">۲۰ اسفند ۱۴۰۴ — ساعت 20:00</div>
+          <div id="mini-chaharshanbe" class="countdown">⏳ بارگذاری...</div>
+        </div>
+
+        <div class="event-card" onclick="showEventDetail('spring')">
+          <h4 style="margin:0">🌼 مراسم بهاری</h4>
+          <div class="small">20 مارس 2026 — برنامه ویژه مدرسه</div>
+          <div id="mini-spring" class="countdown">⏳ بارگذاری...</div>
+        </div>
+      </div>
+
+      <!-- detail area -->
+      <div id="eventDetail" class="card" style="margin-top:16px;display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div id="eventTitle" style="font-weight:800;color:var(--nav)"></div>
+            <div id="eventWhen" class="small" style="margin-top:6px"></div>
+          </div>
+          <div style="text-align:left">
+            <button class="btn-outline" onclick="closeEventDetail()">⨉ بستن</button>
+          </div>
+        </div>
+
+        <div id="eventCountdown" class="countdown" style="margin-top:12px"></div>
+
+        <h4 style="margin-top:14px">برنامه جشن — فعالیت‌ها</h4>
+        <ul id="eventTasks" style="margin-top:8px"></ul>
+
+        <h4 style="margin-top:14px">عکس‌های مراسم</h4>
+        <div id="eventGallery" class="gallery-grid" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY (separate sections for each festival) -->
+    <section id="gallery" class="card">
+      <div class="section-title"><h2>گالری جشن‌ها</h2></div>
+      <p class="small">هر مجموعه عکس مربوط به جشن جدا شده تا به راحتی مرور شود.</p>
+
+      <h4 style="margin-top:12px">🎃 Halloween</h4>
+      <div class="gallery-grid" id="gallery-halloween">
+        <img src="https://s34.picofile.com/file/8487913934/20251105_213643.jpg">
+        <img src="https://s34.picofile.com/file/8487913950/Screenshot_20251105_213933_Telegram_X.jpg">
+        <img src="https://s34.picofile.com/file/8487913926/_2147483648_210003.jpg">
+      </div>
+
+      <h4 style="margin-top:12px">🎄 Christmas</h4>
+      <div class="gallery-grid" id="gallery-christmas">
+        <img src="https://source.unsplash.com/800x600/?christmas,kids" alt="christmas1">
+        <img src="https://source.unsplash.com/800x600/?christmas,tree" alt="christmas2">
+        <img src="https://source.unsplash.com/800x600/?christmas,party" alt="christmas3">
+      </div>
+
+      <h4 style="margin-top:12px">🌙 شب یلدا</h4>
+      <div class="gallery-grid" id="gallery-yalda">
+        <img src="https://source.unsplash.com/800x600/?yalda,celebration" alt="yalda1">
+        <img src="https://source.unsplash.com/800x600/?persian,family" alt="yalda2">
+        <img src="https://source.unsplash.com/800x600/?pomegranate,party" alt="yalda3">
+      </div>
+
+      <h4 style="margin-top:12px">🌸 نوروز و جشن بهاری</h4>
+      <div class="gallery-grid" id="gallery-nowruz">
+        <img src="https://source.unsplash.com/800x600/?spring,festival" alt="nowruz1">
+        <img src="https://source.unsplash.com/800x600/?flowers,kids" alt="nowruz2">
+        <img src="https://source.unsplash.com/800x600/?spring,children" alt="nowruz3">
+      </div>
+
+      <h4 style="margin-top:12px">🔥 چهارشنبه‌سوری</h4>
+      <div class="gallery-grid" id="gallery-chaharshanbe">
+        <img src="https://source.unsplash.com/800x600/?fire,celebration" alt="ch1">
+        <img src="https://source.unsplash.com/800x600/?persian,fire" alt="ch2">
+        <img src="https://source.unsplash.com/800x600/?pomegranate,celebration" alt="ch3">
+      </div>
+    </section>
+
+    <!-- REGISTER (REPLACED WITH YOUR SMALL FORM) -->
+    <section id="register" class="card">
+      <div class="section-title"><h2>فرم ثبت‌نام کلاس زبان</h2></div>
+      <div style="display:flex;justify-content:center;margin-top:12px">
+        <!-- BEGIN small form (as you provided) -->
+        <div class="form-box" role="form" aria-label="فرم ثبت‌نام">
+          <div class="form-title">فرم ثبت‌نام کلاس زبان — بعد از ثبت نام با شما تماس گرفته می‌شود</div>
+          <form id="registerForm">
+            <label>نام و نام خانوادگی</label>
+            <input type="text" name="name" placeholder="اسم دانش آموز" required>
+
+            <label>شماره تماس</label>
+            <input type="tel" name="phone" placeholder="0912xxxxxxx" required>
+
+            <button type="submit">ارسال فرم</button>
+          </form>
+          <div id="msg" aria-live="polite"></div>
+        </div>
+        <!-- END small form -->
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card">
+      <div class="section-title"><h2>تماس با ما</h2></div>
+      <p class="small" style="margin-top:8px">برای هماهنگی یا ارسال عکس جشن‌ها لطفاً از طریق شماره یا ایمیل تماس بگیرید:</p>
+      <p style="margin-top:8px">📱 تلفن: <a href="tel:09336276971">09336276971</a></p>
+      <p>✉️ ایمیل: <a href="mailto:mohadeserahimi49@gmail.com">mohadeserahimi49@gmail.com</a></p>
+    </section>
+
+    <!-- FAQ (expanded) -->
+    <section id="faq" class="card">
+      <div class="section-title"><h2>پرسش‌های متداول</h2></div>
+
+      <div class="faq-item">
+        <h4>۱ — گروه سنی کلاس‌ها چیست؟</h4>
+        <p>کلاس‌ها دو شاخه دارند: <strong>کودکان</strong> (۶ تا 11 سال) با تمرکز بر بازی، قصه و ترانه؛ و <strong>نوجوانان</strong> (12 تا 18 سال) با تمرکز بر مکالمه، پروژه و آمادگی مکالمه روزمره.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۲ — مدت جلسه و ساختار کلاس چگونه است؟</h4>
+        <p>هر جلسه ۶۰ دقیقه است. ساختار معمول: گرم کردن (10 دقیقه)، آموزش واژگان/گرامر با فعالیت (20 دقیقه)، فعالیت گروهی/پراجکت (20 دقیقه) و خلاصه + تکلیف (10 دقیقه).</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۳ — از چه منابعی استفاده می‌کنید؟</h4>
+        <p>منابع اصلی سری Family and Friends (کتاب‌های 1 تا 6). علاوه بر آن فایل‌های صوتی، ویدئوهای کوتاه و برگه‌های تمرینی اختصاصی ارسال می‌شود.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۴ — چگونه سطح‌بندی انجام می‌شود؟</h4>
+        <p>پس از ثبت‌نام یک ارزیابی کوتاه (صحبت کوتاه و چند سوال ساده) انجام می‌شود تا دانش‌آموز در گروه مناسب قرار گیرد (مبتدی/متوسط/پیشرفته).</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۵ — آیا جلسهٔ آزمایشی وجود دارد؟</h4>
+        <p>بله. جلسهٔ آشنایی ۱۵–۲۰ دقیقه‌ای برگزار می‌شود تا روش تدریس و سطح فرزند بررسی شود.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۶ — نحوهٔ ارتباط و ارسال منابع بعد از کلاس</h4>
+        <p>پس از هر جلسه فایل‌های PDF، لینک ویدئو یا تکالیف کوتاه برای والدین ارسال می‌شود. ارتباط از طریق ایمیل و پیامک (در صورت تمایل) برقرار می‌گردد.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۷ — هزینه و نحوهٔ پرداخت</h4>
+        <p>هزینه بسته به نوع کلاس (گروهی/خصوصی) و تعداد جلسات متفاوت است. پس از ثبت‌نام اطلاعات پرداخت برایتان ارسال می‌شود؛ پرداخت کارت به کارت یا آنلاین امکان‌پذیر است.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>۸ — سیاست لغو و جابجایی جلسه</h4>
+        <p>با اطلاع قبلی حداقل ۲۴ ساعت امکان جابجایی وجود دارد. در غیر این صورت جلسه محاسبه می‌شود؛ در شرایط خاص قابل مذاکره است.</p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer>
+    <div style="max-width:1200px;margin:auto;padding:18px;text-align:center;color:var(--muted)">
+      © <span id="year"></span> Glow Talk — طراحی و توسعه: <strong>BR</strong>
+    </div>
+  </footer>
+
+  <script>
+    // smooth scroll helper
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.querySelectorAll('.nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const target = a.getAttribute('data-to') || a.getAttribute('href').replace('#','');
+        scrollToSection(target);
+      });
+    });
+
+    // theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    if(localStorage.getItem('gt-theme')==='dark'){ root.setAttribute('data-theme','dark'); themeBtn.textContent='🌙' }
+    themeBtn.addEventListener('click', ()=>{
+      const isDark = root.getAttribute('data-theme')==='dark';
+      if(isDark){ root.removeAttribute('data-theme'); themeBtn.textContent='☀️'; localStorage.setItem('gt-theme','light'); }
+      else{ root.setAttribute('data-theme','dark'); themeBtn.textContent='🌙'; localStorage.setItem('gt-theme','dark'); }
+    });
+
+    // EVENTS data (real dates)
+    const EVENTS = {
+      halloween:{key:'halloween', date:'2025-10-30T18:00:00', title:'Halloween', tasks:[
+        'آموزش واژگان مرتبط با لباس‌ها و احساسات',
+        'مسابقهٔ طراحی و رنگ‌آمیزی',
+        'نمایش کوتاه و بازی نقش گروهی'
+      ], galleryId:'gallery-halloween'},
+      christmas:{key:'christmas', date:'2025-12-24T17:00:00', title:'Christmas', tasks:[
+        'یادگیری آهنگ‌های ساده انگلیسی',
+        'ساخت کاردستی و کارت تبریک',
+        'نمایش گروهی و اهدای نمادین هدایا'
+      ], galleryId:'gallery-christmas'},
+      yalda:{key:'yalda', date:'2025-12-21T20:00:00', title:'شب یلدا', tasks:[
+        'آشنایی با فرهنگ یلدا و واژگان مربوطه',
+        'قصه‌خوانی و شعرخوانی کوتاه',
+        'بازی‌های گروهی و تهیهٔ گلچین میوه'
+      ], galleryId:'gallery-yalda'},
+      nowruz:{key:'nowruz', date:'2026-03-20T10:00:00', title:'نوروز / عید', tasks:[
+        'واژگان مرتبط با بهار و طبیعت',
+        'ساخت هفت‌سین مینیاتوری و فعالیت هنری',
+        'نمایش کوتاه و اجرای شعر'
+      ], galleryId:'gallery-nowruz'},
+      chaharshanbe:{key:'chaharshanbe', date:'2026-03-10T20:00:00', title:'چهارشنبه‌سوری', tasks:[
+        'آیین چهارشنبه‌سوری؛ استقبال از نوروز و پاکی دل‌ها با پریدن از روی آتش',
+        'قصه‌خوانی و معرفی فرهنگ و واژگان مرتبط',
+        'بازی‌های گروهی و مسابقات ساده'
+      ], galleryId:'gallery-chaharshanbe'},
+      spring:{key:'spring', date:'2026-03-20T16:00:00', title:'مراسم بهاری', tasks:[
+        'فعالیت‌های طبیعت‌محور',
+        'نمایش شعر و نمایش کوتاه',
+        'مسابقات گروهی خلاقیت'
+      ], galleryId:'gallery-nowruz'}
+    };
+
+    // mini countdown boxes update
+    function updateMiniCounts(){
+      Object.keys(EVENTS).forEach(k=>{
+        const ev = EVENTS[k];
+        const box = document.getElementById('mini-'+k);
+        if(!box) return;
+        if(!ev.date){ box.textContent = '⏳ زمان متعاقباً اعلام می‌شود'; return; }
+        const diff = new Date(ev.date) - new Date();
+        if(diff<=0){ box.textContent = '🎉 امروز جشن برگزار می‌شود!'; return; }
+        const d = Math.floor(diff/86400000);
+        const h = Math.floor((diff%86400000)/3600000);
+        const m = Math.floor((diff%3600000)/60000);
+        box.textContent = `⏳ ${d} روز ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} مانده`;
+      });
+    }
+    updateMiniCounts();
+    setInterval(updateMiniCounts,30000);
+
+    // show event detail with seconds countdown and gallery
+    let eventInterval = null;
+    function showEventDetail(key){
+      const ev = EVENTS[key];
+      if(!ev) return;
+      document.getElementById('eventDetail').style.display='block';
+      document.getElementById('eventTitle').textContent = ev.title;
+      document.getElementById('eventWhen').textContent = ev.date? ('زمان: ' + new Date(ev.date).toLocaleString('fa-IR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})) : 'زمان: به زودی اعلام می‌شود';
+      const tasks = document.getElementById('eventTasks');
+      tasks.innerHTML = '';
+      ev.tasks.forEach(t => {
+        const li = document.createElement('li'); li.textContent = t; tasks.appendChild(li);
+      });
+
+      // gallery
+      const gallery = document.getElementById('eventGallery');
+      gallery.innerHTML = '';
+      if(ev.galleryId){
+        const imgs = document.querySelectorAll('#' + ev.galleryId + ' img');
+        imgs.forEach(img => {
+          const node = img.cloneNode(); node.style.height='140px'; gallery.appendChild(node);
+        });
+      } else {
+        gallery.innerHTML = '<div class="small">عکس‌های این رویداد بعداً اضافه می‌شوند.</div>';
+      }
+
+      if(eventInterval) clearInterval(eventInterval);
+      function tick(){
+        const el = document.getElementById('eventCountdown');
+        if(!ev.date){ el.textContent = '⏳ زمان دقیق هنوز اعلام نشده'; return; }
+        const diff = new Date(ev.date) - new Date();
+        if(diff<=0){ el.textContent = '🎉 جشن در حال برگزاری است!'; clearInterval(eventInterval); return; }
+        const days = Math.floor(diff/86400000);
+        const hours = Math.floor((diff%86400000)/3600000);
+        const minutes = Math.floor((diff%3600000)/60000);
+        const seconds = Math.floor((diff%60000)/1000);
+        el.textContent = `⏰ ${days} روز — ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      }
+      tick();
+      eventInterval = setInterval(tick,1000);
+      document.getElementById('eventDetail').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function closeEventDetail(){ document.getElementById('eventDetail').style.display='none'; if(eventInterval) clearInterval(eventInterval); }
+    window.showEventDetail = showEventDetail;
+    window.closeEventDetail = closeEventDetail;
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item h4').forEach(h=>{
+      h.addEventListener('click', ()=> h.parentElement.classList.toggle('open'));
+    });
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+    /* -------------------------
+       Registration form script
+       (the small form you provided)
+       ------------------------- */
+    const form = document.getElementById('registerForm');
+    const msg = document.getElementById('msg');
+
+    // ✅ لینک Google Apps Script که شما فرستادید:
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyXMo36ZIMb4JURlqmu0dV4b3uX8wSF5It0ESO57zmR7Wqwy__2RrDBAKSauuIg8C_b/exec";
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = "در حال ارسال...";
+      msg.className = "";
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(scriptURL, { method: "POST", body: formData });
+        // Some Apps Script deployments respond with 200, others may be opaque due to CORS — we treat no thrown error as success.
+        if (response.ok || response.type === 'opaque') {
+          msg.textContent = "✅ ثبت‌نام با موفقیت انجام شد!";
+          msg.className = "success";
+          form.reset();
+        } else {
+          // try to read response text for debugging
+          const txt = await response.text().catch(()=>null);
+          console.warn('Register response:', response.status, txt);
+          throw new Error('خطا در ارسال');
+        }
+      } catch (error) {
+        // fallback: try no-cors FormData POST
+        try {
+          await fetch(scriptURL, { method: "POST", mode: 'no-cors', body: formData });
+          msg.textContent = "✅ ثبت‌نام ارسال شد (fallback). در صورت عدم تماس اطلاع دهید.";
+          msg.className = "success";
+          form.reset();
+        } catch (err2) {
+          msg.textContent = "❌ خطا در ارسال اطلاعات. لطفاً دوباره تلاش کنید یا با شماره تماس بگیرید.";
+          msg.className = "error";
+          console.error(err2);
+        }
+      }
+    });
+
+  </script>
+</body>
+</html>
